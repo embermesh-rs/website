@@ -7,10 +7,17 @@ services:
     # OWNER: replace REPLACE with the digest of the image pushed by CI.
     image: ghcr.io/embermesh-rs/website@sha256:REPLACE
     read_only: true
-    tmpfs:
-      - /tmp # Caddy runtime dirs (XDG_*), required with read_only
+    # Caddy runtime dirs (XDG_*), required with read_only. The short `tmpfs:` list is silently
+    # dropped by `docker stack deploy` (no warning), so use the long volume form.
+    volumes:
+      - type: tmpfs
+        target: /tmp
+        tmpfs:
+          size: 16777216 # bytes (16 MiB); stack deploy rejects "16m"
     user: "65532:65532"
     cap_drop: [ALL]
+    # Swarm ignores security_opt ("Ignoring unsupported options: security_opt"): no-new-privileges is
+    # NOT applied by `docker stack deploy`. Kept for `docker compose` / `docker run`.
     security_opt:
       - no-new-privileges:true
     deploy:

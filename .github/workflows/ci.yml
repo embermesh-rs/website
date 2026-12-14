@@ -1,7 +1,5 @@
 name: ci
 on:
-  push:
-    branches: [main, dev]
   pull_request:
   workflow_dispatch:
   workflow_call: # reused by docker.yml as the gate before publishing
@@ -27,6 +25,7 @@ jobs:
       - run: npm run build
 
   # Proves the container image still builds. Pull requests only; nothing is pushed or logged in.
+  # Pushes to main/dev are covered by docker.yml, which calls this workflow.
   # (Inside workflow_call, github.event_name is the caller's, so this is skipped there too.)
   docker-build:
     name: container image builds (no push)
