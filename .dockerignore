@@ -9,5 +9,5 @@ coverage
 *.log
 .DS_Store
 test
-deploy
+deploy/*
 !deploy/Caddyfile

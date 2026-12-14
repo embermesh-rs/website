@@ -9,7 +9,7 @@
 	}
 }
 
-# Sent on every response, including the 404 page (handle_errors does not inherit header blocks).
+# Sent on every response, including error responses (handle_errors does not inherit header blocks).
 (security_headers) {
 	header {
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
@@ -38,9 +38,10 @@
 
 	# Unknown paths: serve 404.html, keeping the 404 status. No directory listing.
 	handle_errors {
+		# Security headers on every error response (405 etc. too), not only the 404 page.
+		import security_headers
 		@notfound `{err.status_code} == 404`
 		handle @notfound {
-			import security_headers
 			header Cache-Control "no-cache"
 			rewrite * /404.html
 			file_server
