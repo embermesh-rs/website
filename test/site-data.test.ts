@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEVICES as SPEC } from "../scripts/lib/screens.mjs";
 import { BOARDS, statusText } from "../src/boards.ts";
-import { DOCS_LINKS } from "../src/config.ts";
+import { DOCS_LINKS, FIRMWARE_VERSION, SITE_URL } from "../src/config.ts";
 import { boardRows, escapeHtml, galleryFallback, renderTemplate } from "../src/render.ts";
 import { DEVICES, screenAlt, screenUrl } from "../src/screens.ts";
 
@@ -48,21 +48,20 @@ describe("screens data", () => {
   });
 });
 
-function fail(): never {
-  throw new Error("missing board");
-}
-
 describe("boards", () => {
-  it("has the nine boards and flags the two development ones", () => {
-    expect(BOARDS).toHaveLength(9);
-    expect(BOARDS.filter((b) => b.status === "development").map((b) => b.name)).toEqual([
-      "RAK4631 WisBlock core",
-      "RAK3112 (RAK3312 core)",
-    ]);
+  it("has a complete entry for every board", () => {
+    expect(BOARDS.length).toBeGreaterThan(0);
+    for (const b of BOARDS) {
+      for (const v of [b.name, b.chip, b.radio, b.roles]) expect(v.trim()).not.toBe("");
+    }
+    expect(new Set(BOARDS.map((b) => b.name)).size).toBe(BOARDS.length);
   });
-  it("words the status", () => {
-    expect(statusText(BOARDS.at(5) ?? fail())).toBe("Released (newest port)");
-    expect(statusText(BOARDS.at(8) ?? fail())).toBe("Development and test only");
+  it("words the status for every board", () => {
+    for (const b of BOARDS) {
+      const text = statusText(b);
+      expect(text).toMatch(b.status === "released" ? /^Released/ : /^Development/);
+      if (b.statusNote) expect(text).toContain(b.statusNote);
+    }
   });
 });
 
@@ -92,11 +91,24 @@ describe("render", () => {
     expect(html).toContain('href="https://flasher.embermesh.dev/"');
     expect(html).not.toContain("github.com");
   });
-  it("complies with the CSP: no inline script or style", async () => {
+  it("complies with the CSP on every page: no inline script or style", async () => {
+    for (const f of ["index.html", "404.html"]) {
+      const html = renderTemplate(await readFile(path.join(import.meta.dirname, "..", f), "utf8"));
+      expect(html, f).not.toMatch(/<style|\sstyle=|\son[a-z]+=|<script(?![^>]*\ssrc=)/i);
+    }
+  });
+  it("takes the version and site URL from config", async () => {
     const html = renderTemplate(
       await readFile(path.join(import.meta.dirname, "..", "index.html"), "utf8"),
     );
-    expect(html).not.toMatch(/<style|\sstyle=|\son[a-z]+=|<script(?![^>]*\ssrc=)/i);
+    expect(html).toContain(FIRMWARE_VERSION);
+    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}"`);
+    expect(html).toContain(`property="og:image" content="${SITE_URL}og.png"`);
+  });
+  it("labels every board cell for the stacked mobile layout", () => {
+    const rows = boardRows().split("</tr>").filter(Boolean);
+    expect(rows).toHaveLength(BOARDS.length);
+    for (const row of rows) expect(row.match(/<td data-label="[^"]+"/g)).toHaveLength(4);
   });
   it("has the theme script file the pages load", async () => {
     expect((await stat(path.join(publicDir, "theme-init.js"))).isFile()).toBe(true);
