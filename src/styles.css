@@ -62,6 +62,8 @@
   --bg: light-dark(#ffffff, #0f0d16);
   --panel: light-dark(#f6f4fb, #191623);
   --line: light-dark(#e2ddef, #2c2740);
+  /* Control boundaries need 3:1 against the page (WCAG 1.4.11); --line is only for decoration. */
+  --edge: var(--mute);
   --ink: light-dark(#17131f, #efecf6);
   --mute: light-dark(#5d566d, #a49cb8);
   --vio: light-dark(#6d28d9, #a78bfa);
@@ -210,7 +212,7 @@ img {
 .theme-toggle {
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 10px;
   min-width: 44px;
   min-height: 44px;
@@ -248,7 +250,7 @@ img {
 }
 .btn-ghost {
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   color: var(--ink);
 }
 .btn-ghost:hover {
@@ -338,6 +340,11 @@ h1.h1-small {
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 32px;
+}
+.cta-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--mute);
 }
 .roles {
   margin: 20px 0 0;
@@ -453,7 +460,7 @@ pre {
   min-height: 44px;
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
 }
 .tab:hover {
   border-color: var(--vio);
@@ -515,17 +522,35 @@ pre {
   gap: 10px;
 }
 .thumb {
+  position: relative;
   padding: 4px;
   background: var(--panel);
   border-radius: 8px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--edge);
   cursor: pointer;
 }
 .thumb:hover {
   border-color: var(--vio);
 }
+/* Selected: a ring and a check badge, so the state does not rest on colour alone. */
 .thumb[aria-pressed="true"] {
   border-color: var(--vio);
+  box-shadow: 0 0 0 2px var(--vio);
+}
+.thumb[aria-pressed="true"]::after {
+  content: "\2713";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--vio);
+  color: var(--onvio);
+  font:
+    700 14px/22px Inter,
+    sans-serif;
+  text-align: center;
 }
 .thumb img {
   display: block;
@@ -604,6 +629,60 @@ tbody tr:last-child > * {
   color: var(--amber);
 }
 
+/* Below 600px each board becomes a stacked card, so every column is visible without scrolling. */
+@media (max-width: 600px) {
+  .table-wrap {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+  table {
+    min-width: 0;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tbody tr {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 0;
+    margin-bottom: 14px;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  th,
+  td {
+    border-bottom: 0;
+    padding: 6px 16px;
+  }
+  tbody th {
+    padding-top: 10px;
+  }
+  td {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 12px;
+  }
+  td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -633,16 +712,60 @@ tbody tr:last-child > * {
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 .footer-col a {
-  padding: 4px 0;
+  padding: 8px 0;
 }
 .foot-title {
   margin: 0 0 4px;
   font-size: 13px;
   color: var(--mute);
   font-weight: 600;
+}
+.foot-title a {
+  color: var(--mute);
+}
+.foot-title a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  /* Row 1: brand and the flasher button. Row 2: the nav as one scrolling line, toggle at its end. */
+  .header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand cta"
+      "nav toggle";
+    gap: 4px 12px;
+  }
+  .header-row .brand {
+    grid-area: brand;
+  }
+  .header-row .btn-sm {
+    grid-area: cta;
+  }
+  .nav {
+    grid-area: nav;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  .nav a:first-child {
+    padding-left: 0;
+  }
+  .theme-toggle {
+    grid-area: toggle;
+  }
 }
 
 @media (max-width: 480px) {

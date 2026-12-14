@@ -15,6 +15,17 @@ export function otherTheme(t: Theme): Theme {
   return t === "dark" ? "light" : "dark";
 }
 
+/** Matches the two theme-color metas in index.html. */
+export const THEME_COLORS: Record<Theme, string> = { light: "#ffffff", dark: "#0f0d16" };
+
+/** Points the browser chrome colour at the chosen theme instead of the system one. */
+export function applyThemeColor(theme: Theme): void {
+  for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    m.content = THEME_COLORS[theme];
+    m.removeAttribute("media");
+  }
+}
+
 function readSaved(): Theme | null {
   try {
     return parseTheme(localStorage.getItem(STORAGE_KEY));
@@ -37,6 +48,7 @@ export function initTheme(): void {
   button.addEventListener("click", () => {
     const next = otherTheme(current());
     document.documentElement.dataset.theme = next;
+    applyThemeColor(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -45,6 +57,8 @@ export function initTheme(): void {
     paint();
   });
   media.addEventListener("change", paint);
+  const saved = readSaved();
+  if (saved) applyThemeColor(saved);
   button.hidden = false;
   paint();
 }

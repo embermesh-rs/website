@@ -55,7 +55,7 @@ export function initGallery(devices: readonly Device[] = DEVICES): void {
   const frame = el("div", "frame");
   const shot = el("img", "shot");
   frame.append(shot);
-  const caption = el("p", "shot-caption");
+  const caption = el("p", "shot-caption", { "aria-live": "polite" });
   const captionTitle = el("strong");
   const captionText = el("span", "mute");
   caption.append(captionTitle, " ", captionText);
@@ -66,6 +66,29 @@ export function initGallery(devices: readonly Device[] = DEVICES): void {
   const side = el("div", "gallery-side");
   side.append(noteEl, thumbsEl);
   panel.append(main, side);
+
+  // Thumbnails are built once per device and kept, so a click only toggles aria-pressed and the
+  // pressed button keeps keyboard focus. Switching device swaps which set is in the DOM.
+  const thumbSets = devices.map((d) =>
+    d.screens.map((s, i) => {
+      const b = el("button", "thumb", { type: "button", "aria-label": s.title });
+      const img = el("img", d.pixelated ? "pix" : "", {
+        alt: "",
+        src: screenUrl(d, s),
+        loading: "lazy",
+        decoding: "async",
+      });
+      img.width = d.width;
+      img.height = d.height;
+      b.append(img);
+      b.addEventListener("click", () => {
+        index = i;
+        render();
+      });
+      return b;
+    }),
+  );
+  let shown: Device | null = null;
 
   function render(): void {
     const screen = device.screens[index];
@@ -85,24 +108,14 @@ export function initGallery(devices: readonly Device[] = DEVICES): void {
     captionTitle.textContent = screen.title;
     captionText.textContent = screen.caption;
     noteEl.textContent = device.note;
-    thumbsEl.replaceChildren(
-      ...device.screens.map((s, i) => {
-        const b = el("button", "thumb", { type: "button", "aria-label": s.title });
-        b.setAttribute("aria-pressed", String(i === index));
-        const img = el("img", device.pixelated ? "pix" : "", {
-          alt: "",
-          src: screenUrl(device, s),
-        });
-        img.width = device.width;
-        img.height = device.height;
-        b.append(img);
-        b.addEventListener("click", () => {
-          index = i;
-          render();
-        });
-        return b;
-      }),
-    );
+    const thumbs = thumbSets[devices.indexOf(device)] ?? [];
+    if (shown !== device) {
+      thumbsEl.replaceChildren(...thumbs);
+      shown = device;
+    }
+    thumbs.forEach((b, i) => {
+      b.setAttribute("aria-pressed", String(i === index));
+    });
   }
 
   tabs.forEach((t, i) => {
