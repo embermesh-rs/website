@@ -59,3 +59,8 @@ checks that the two lists agree and that every image exists at the declared size
 
 T1 and T-Echo use the 1x render and are scaled with `image-rendering: pixelated`; the T-Deck uses
 the `@3x` render.
+
+## Deploy
+
+The site ships as a Caddy container image and a Docker Swarm stack, the same way as the web
+flasher. See `deploy/README.md`.
