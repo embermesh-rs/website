@@ -1,6 +1,6 @@
 // Which simulator screens the site shows, where they come from and where they are copied to.
 // This file is the only place that knows the simulators' file names; src/screens.ts holds the
-// captions and refers to the destination ids below (test/screens.test.ts keeps the two in step).
+// captions and refers to the destination ids below (test/site-data.test.ts keeps the two in step).
 import { copyFile, mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 

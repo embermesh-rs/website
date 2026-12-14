@@ -5,7 +5,7 @@
 // screen into a temporary directory; only the screens listed in scripts/lib/screens.mjs are copied.
 // If `oxipng` is on PATH the copies are then optimised losslessly.
 import { spawnSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,11 +40,13 @@ async function main() {
       techo: path.join(tmp, "techo"),
       tdeck: path.join(tmp, "tdeck"),
     };
+    for (const dir of Object.values(dirs)) await mkdir(dir, { recursive: true });
     for (const c of renderCommands(checkouts, dirs)) {
       console.log(`rendering ${c.device}: ${c.command} ${c.args.join(" ")}`);
       const r = spawnSync(c.command, c.args, { cwd: c.cwd, stdio: "inherit" });
       if (r.status !== 0) {
-        throw new Error(`${c.device} simulator failed (${String(r.error ?? r.status)})`);
+        const why = r.error ?? (r.signal ? `killed by ${r.signal}` : `exit ${String(r.status)}`);
+        throw new Error(`${c.device} simulator failed (${String(why)})`);
       }
     }
     const out = path.join(root, "public", "screens");
@@ -55,6 +57,11 @@ async function main() {
       stdio: "inherit",
     });
     if (opt.error) console.warn("oxipng not found: screens copied without optimising");
+    else if (opt.status !== 0) {
+      console.warn(
+        `oxipng did not finish (${opt.signal ?? `exit ${String(opt.status)}`}): screens may be unoptimised`,
+      );
+    }
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
