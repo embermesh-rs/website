@@ -11,7 +11,7 @@
       name="description"
       content="EmberMesh is Rust firmware for MeshCore mesh radios, built on Embassy. Same on-air protocol, same phone app, and an in-place upgrade from ZephCore. Flash it from your browser."
     />
-    <link rel="canonical" href="https://embermesh.dev/" />
+    <link rel="canonical" href="{{SITE_URL}}" />
     <link rel="icon" type="image/svg+xml" href="/embermesh-icon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EmberMesh" />
@@ -20,8 +20,8 @@
       property="og:description"
       content="Rust firmware for MeshCore mesh radios, built on Embassy. Same mesh, same app, new foundations."
     />
-    <meta property="og:url" content="https://embermesh.dev/" />
-    <meta property="og:image" content="https://embermesh.dev/og.png" />
+    <meta property="og:url" content="{{SITE_URL}}" />
+    <meta property="og:image" content="{{OG_IMAGE_URL}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -57,7 +57,7 @@
       <section id="top" class="hero">
         <div class="wrap hero-row">
           <div class="hero-copy">
-            <p class="eyebrow mono">FIRMWARE FOR MESHCORE RADIOS · v1.19.0.1</p>
+            <p class="eyebrow mono">FIRMWARE FOR MESHCORE RADIOS · {{FIRMWARE_VERSION}}</p>
             <h1>MeshCore, rewritten in&nbsp;Rust.</h1>
             <p class="lede">
               EmberMesh is firmware for MeshCore mesh radio nodes, built on Embassy. It speaks the
@@ -68,7 +68,8 @@
               <a class="btn" href="{{FLASHER_URL}}">Flash a node in your browser</a>
               <a class="btn btn-ghost" href="{{DOCS_URL}}">Read the docs</a>
             </div>
-            <p class="roles">Companion · Repeater · Room server · Sensor · KISS modem · Observer</p>
+            <p class="cta-note">Needs Chrome or Edge on a desktop computer.</p>
+            <p class="roles">Companion · Repeater · Room server · Sensor · KISS modem</p>
           </div>
           <div class="hero-shot">
             <figure class="device-card">
@@ -108,8 +109,8 @@
             <div class="card on-bg">
               <h3>Five roles</h3>
               <p>
-                Companion over BLE or USB, repeater, room server, sensor and KISS modem. MQTT uplink
-                comes as its own image.
+                Companion over BLE or USB, repeater, room server, sensor and KISS modem, plus an
+                observer image on ESP32-S3; MQTT uplink comes as its own image.
               </p>
             </div>
             <div class="card on-bg">
@@ -155,8 +156,11 @@
             From the <code>dev</code> branch. The LilyGo T-Deck is in development. The flasher's
             board picker always has the current list.
           </p>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Supported boards">
             <table>
+              <caption class="sr-only">
+                Supported boards, with chip, radio, roles and status
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">Board</th>
@@ -197,7 +201,7 @@
               <p class="step mono">03</p>
               <h3>Set your preset</h3>
               <p>Choose your region's radio preset in the app, or over the CLI:</p>
-              <pre><code>set radio 910.525,62.5,7,5
+              <pre tabindex="0"><code>set radio 910.525,62.5,7,5
 reboot</code></pre>
             </div>
           </div>
@@ -223,7 +227,7 @@ reboot</code></pre>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <div class="footer-col">
-            <p class="foot-title">docs.embermesh.dev</p>
+            <p class="foot-title"><a href="{{DOCS_URL}}">docs.embermesh.dev</a></p>
             <!--@DOCS_LINKS-->
           </div>
           <div class="footer-col">

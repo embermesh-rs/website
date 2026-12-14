@@ -2,6 +2,8 @@
 export const FLASHER_URL = "https://flasher.embermesh.dev/";
 export const DOCS_BASE = "https://docs.embermesh.dev";
 export const SITE_URL = "https://embermesh.dev/";
+/** Firmware release the page advertises (four-part: MeshCore version plus EmberMesh revision). */
+export const FIRMWARE_VERSION = "v1.19.0.1";
 
 export interface DocsLink {
   label: string;

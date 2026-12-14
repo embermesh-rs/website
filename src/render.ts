@@ -1,5 +1,14 @@
 import { BOARDS, statusText } from "./boards.ts";
-import { DOCS_BASE, DOCS_HOME, DOCS_LINKS, FLASHER_URL, RELEASES_PATH, docsUrl } from "./config.ts";
+import {
+  DOCS_BASE,
+  DOCS_HOME,
+  DOCS_LINKS,
+  FIRMWARE_VERSION,
+  FLASHER_URL,
+  RELEASES_PATH,
+  SITE_URL,
+  docsUrl,
+} from "./config.ts";
 import { DEVICES, screenAlt, screenUrl } from "./screens.ts";
 
 /** Build-time HTML for the parts of the page that come from data modules. */
@@ -16,9 +25,9 @@ export function boardRows(): string {
   return BOARDS.map((b) => {
     const cls = b.status === "released" ? "ok" : "warn";
     return (
-      `<tr><th scope="row">${escapeHtml(b.name)}</th><td>${escapeHtml(b.chip)}</td>` +
-      `<td>${escapeHtml(b.radio)}</td><td>${escapeHtml(b.roles)}</td>` +
-      `<td><span class="${cls}">${escapeHtml(statusText(b))}</span></td></tr>`
+      `<tr><th scope="row">${escapeHtml(b.name)}</th><td data-label="Chip">${escapeHtml(b.chip)}</td>` +
+      `<td data-label="Radio">${escapeHtml(b.radio)}</td><td data-label="Roles">${escapeHtml(b.roles)}</td>` +
+      `<td data-label="Status"><span class="${cls}">${escapeHtml(statusText(b))}</span></td></tr>`
     );
   }).join("\n");
 }
@@ -50,6 +59,9 @@ export function galleryFallback(): string {
 export function renderTemplate(html: string): string {
   const values: Record<string, string> = {
     FLASHER_URL,
+    FIRMWARE_VERSION,
+    SITE_URL,
+    OG_IMAGE_URL: SITE_URL + "og.png",
     DOCS_URL: DOCS_BASE + DOCS_HOME,
     RELEASES_URL: docsUrl(RELEASES_PATH),
   };
