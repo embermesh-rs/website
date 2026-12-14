@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0d16" media="(prefers-color-scheme: dark)" />
+    <title>EmberMesh: MeshCore, rewritten in Rust</title>
+    <meta
+      name="description"
+      content="EmberMesh is Rust firmware for MeshCore mesh radios, built on Embassy. Same on-air protocol, same phone app, and an in-place upgrade from ZephCore. Flash it from your browser."
+    />
+    <link rel="canonical" href="https://embermesh.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/embermesh-icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EmberMesh" />
+    <meta property="og:title" content="EmberMesh: MeshCore, rewritten in Rust" />
+    <meta
+      property="og:description"
+      content="Rust firmware for MeshCore mesh radios, built on Embassy. Same mesh, same app, new foundations."
+    />
+    <meta property="og:url" content="https://embermesh.dev/" />
+    <meta property="og:image" content="https://embermesh.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="EmberMesh logo and the T-Deck home screen. MeshCore, rewritten in Rust."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="/theme-init.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top">
+          <img src="/embermesh-icon.svg" alt="" width="34" height="34" />
+          <span class="brand-name">EmberMesh</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#boards">Boards</a>
+          <a href="#start">Get started</a>
+          <a href="{{DOCS_URL}}">Docs</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle hidden>Light</button>
+        <a class="btn btn-sm" href="{{FLASHER_URL}}">Open the flasher</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="wrap hero-row">
+          <div class="hero-copy">
+            <p class="eyebrow mono">FIRMWARE FOR MESHCORE RADIOS · v1.19.0.1</p>
+            <h1>MeshCore, rewritten in&nbsp;Rust.</h1>
+            <p class="lede">
+              EmberMesh is firmware for MeshCore mesh radio nodes, built on Embassy. It speaks the
+              same on-air protocol, works with the MeshCore phone app, and upgrades a ZephCore node
+              in place, keeping its identity, contacts and settings.
+            </p>
+            <div class="actions">
+              <a class="btn" href="{{FLASHER_URL}}">Flash a node in your browser</a>
+              <a class="btn btn-ghost" href="{{DOCS_URL}}">Read the docs</a>
+            </div>
+            <p class="roles">Companion · Repeater · Room server · Sensor · KISS modem · Observer</p>
+          </div>
+          <div class="hero-shot">
+            <figure class="device-card">
+              <img
+                class="screenshot"
+                src="/screens/tdeck/home.png"
+                width="960"
+                height="720"
+                fetchpriority="high"
+                alt="EmberMesh home screen on a LilyGo T-Deck, showing unread chats, known contacts and the radio preset"
+              />
+              <figcaption>T-Deck home screen (in development), from the UI simulator</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="band">
+        <div class="wrap">
+          <h2>Why EmberMesh</h2>
+          <p class="section-lede">Same mesh, same app, new foundations.</p>
+          <div class="cards">
+            <div class="card on-bg">
+              <h3>Drop-in compatible</h3>
+              <p>
+                Talks to every MeshCore node on air, works with the MeshCore phone app, and keeps
+                its files and CLI. Upgrade in place and roll back if you need to.
+              </p>
+            </div>
+            <div class="card on-bg">
+              <h3>Rust and Embassy</h3>
+              <p>
+                Async, memory-safe firmware with one shared core across nRF52840, nRF54L15 and
+                ESP32-S3.
+              </p>
+            </div>
+            <div class="card on-bg">
+              <h3>Five roles</h3>
+              <p>
+                Companion over BLE or USB, repeater, room server, sensor and KISS modem. MQTT uplink
+                comes as its own image.
+              </p>
+            </div>
+            <div class="card on-bg">
+              <h3>Backup and restore</h3>
+              <p>
+                Save a node's keys, contacts and settings before you flash, encrypted with a
+                passphrase, and put them back after.
+              </p>
+            </div>
+            <div class="card on-bg">
+              <h3>Signed images</h3>
+              <p>
+                Releases are signed, and the web flasher checks every file against pinned keys
+                before it writes a byte.
+              </p>
+            </div>
+            <div class="card on-bg">
+              <h3>Safe by default</h3>
+              <p>
+                A new node listens but stays quiet until you pick a radio preset that is legal where
+                you are.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens" class="section">
+        <div class="wrap">
+          <h2>On the screen</h2>
+          <p class="section-lede wide">
+            Every screen below is drawn by the same UI code that runs on the device, through the
+            host simulator, so the pictures stay current with each release.
+          </p>
+          <div data-gallery><!--@GALLERY_FALLBACK--></div>
+        </div>
+      </section>
+
+      <section id="boards" class="band">
+        <div class="wrap">
+          <h2>Supported boards</h2>
+          <p class="section-lede">
+            From the <code>dev</code> branch. The LilyGo T-Deck is in development. The flasher's
+            board picker always has the current list.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Board</th>
+                  <th scope="col">Chip</th>
+                  <th scope="col">Radio</th>
+                  <th scope="col">Roles</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!--@BOARD_ROWS-->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" class="section">
+        <div class="wrap">
+          <h2>Get started</h2>
+          <div class="cards">
+            <div class="card">
+              <p class="step mono">01</p>
+              <h3>Back up</h3>
+              <p>
+                Coming from MeshCore or ZephCore? The flasher saves your node's keys and contacts
+                first.
+              </p>
+            </div>
+            <div class="card">
+              <p class="step mono">02</p>
+              <h3>Flash</h3>
+              <p>
+                Plug the node in over USB, pick your board and role in Chrome or Edge, and flash.
+              </p>
+            </div>
+            <div class="card">
+              <p class="step mono">03</p>
+              <h3>Set your preset</h3>
+              <p>Choose your region's radio preset in the app, or over the CLI:</p>
+              <pre><code>set radio 910.525,62.5,7,5
+reboot</code></pre>
+            </div>
+          </div>
+          <div id="flasher" class="callout">
+            <div class="callout-copy">
+              <h3>The EmberMesh web flasher</h3>
+              <p>Backup, install, update and restore from your browser. No toolchain needed.</p>
+            </div>
+            <a class="btn" href="{{FLASHER_URL}}">flasher.embermesh.dev</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="docs" class="site-footer">
+      <div class="wrap footer-row">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="/embermesh-icon.svg" alt="" width="28" height="28" />
+            <span class="brand-name small">EmberMesh</span>
+          </div>
+          <p>An independent Rust port of MeshCore. MIT licensed.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <div class="footer-col">
+            <p class="foot-title">docs.embermesh.dev</p>
+            <!--@DOCS_LINKS-->
+          </div>
+          <div class="footer-col">
+            <p class="foot-title">Project</p>
+            <a href="{{RELEASES_URL}}">Releases</a>
+            <a href="{{FLASHER_URL}}">Web flasher</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
